@@ -2,7 +2,7 @@
 
 [![Animbreaker cover — Dew, a 12-second original anime demo](assets/dew-cover.png)](Dew.mp4)
 
-Agent skill for producing, directing, revising and assessing original Three.js anime videos and MP4 exports, from story to master. Includes the 12-second illustrated demo [Dew.mp4](Dew.mp4).
+Animbreaker is an agent skill for creating, directing, revising and auditing original Three.js anime videos and MP4 exports end to end — story, settei, e-konte, genga, douga, compositing, voice, sound and master. It ships with Restricted Mode continuity locks, stage review tools and the 12-second illustrated demo [Dew.mp4](Dew.mp4).
 
 Use it for:
 - Full short-video production: script, settei, e-konte, animatic, animation, compositing, voice, sound and MP4 master.
@@ -21,13 +21,41 @@ Use it for:
 
 ## Install
 
-Clone into your agent's skills directory. Example for Agent Skills hosts:
+One command installs the skill into Codex CLI, Claude Code, omp, OpenCode and the universal Agent Skills directory, and builds the Claude AI upload package:
 
 ```bash
-git clone https://github.com/akufikri/AnimeBreaker.git ~/.agents/skills/animbreaker
+curl -fsSL https://raw.githubusercontent.com/akufikri/AnimeBreaker/main/breaker.sh | bash
 ```
 
-Other hosts read one of their own skill directories, such as `~/.claude/skills/animbreaker` or `~/.omp/agent/skills/animbreaker`. The repository includes `SKILL.md` and `agents/openai.yaml` for OpenAI-compatible hosts.
+Or clone and run the installer locally:
+
+```bash
+git clone https://github.com/akufikri/AnimeBreaker.git
+cd AnimeBreaker
+./breaker.sh
+```
+
+Install selected targets only:
+
+```bash
+./breaker.sh --target codex,claude,omp
+./breaker.sh --target claude-ai --zip ~/Desktop/animbreaker-claude-skill.zip
+./breaker.sh --project          # install into the current repository
+./breaker.sh --dir /path/to/skills/root
+```
+
+| Target | Install path | Agent |
+| --- | --- | --- |
+| `codex` | `~/.codex/skills/animbreaker` | Codex CLI |
+| `claude` | `~/.claude/skills/animbreaker` | Claude Code |
+| `omp` | `~/.omp/agent/skills/animbreaker` | omp / oh-my-pi |
+| `opencode` | `~/.config/opencode/skills/animbreaker` | OpenCode |
+| `agents` | `~/.agents/skills/animbreaker` | Universal Agent Skills hosts |
+| `claude-ai` | `./animbreaker-claude-skill.zip` | Claude AI / Claude AI Studio (aliases: `claude-studio`, `claude-ai-studio`) |
+
+Claude AI / Claude AI Studio: install produces `animbreaker-claude-skill.zip`; upload it at <https://claude.ai/customize/skills/yours> via **Add → Upload skill**. Other agents can use the universal `agents` target or `--dir PATH` for a custom skills root.
+
+Run `./breaker.sh --help` for all options, including `--project`, `--backup`, `--dry-run` and `--uninstall`.
 
 ## Usage
 
@@ -184,6 +212,7 @@ It rejects non-consecutive frames, non-finite poses and invalid contracts, and t
 animbreaker/
 ├── SKILL.md                     # Main skill instructions
 ├── README.md                    # Overview, demo and usage
+├── breaker.sh                   # Multi-agent installer
 ├── Dew.mp4                      # 12-second demo video
 ├── agents/
 │   └── openai.yaml              # OpenAI-compatible host metadata
@@ -209,6 +238,7 @@ animbreaker/
 
 ## Requirements
 
+- Bash, plus `curl` or `git`, for `breaker.sh`; `zip` or Python 3 to build the Claude upload package.
 - Python 3.11+ for `check.py`; Python 3 for `timeline.py`.
 - Node.js for `motion.mjs` and `performance.mjs`.
 - Three.js for production.
