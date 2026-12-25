@@ -1,6 +1,22 @@
 {
   "name": "animbreaker-landing",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "animbreaker",
+    "agent-skills",
+    "threejs",
+    "anime",
+    "anime-production",
+    "ai-video",
+    "text-to-video",
+    "mp4",
+    "codex",
+    "claude-code",
+    "claude-ai",
+    "opencode",
+    "omp"
+  ],
   "scripts": {
     "build:css": "tailwindcss -i styles.css -o tailwind.css --minify",
     "watch:css": "tailwindcss -i styles.css -o tailwind.css --watch"

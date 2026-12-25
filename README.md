@@ -2,7 +2,7 @@
 
 [![Animbreaker cover — Dew, a 12-second original anime demo](assets/dew-cover.png)](Dew.mp4)
 
-Animbreaker is an agent skill for creating, directing, revising and auditing original Three.js anime videos and MP4 exports end to end — story, settei, e-konte, genga, douga, compositing, voice, sound and master. It ships with Restricted Mode continuity locks, stage review tools and the 12-second illustrated demo [Dew.mp4](Dew.mp4).
+Animbreaker is an agent skill for creating, directing, revising and auditing original Three.js anime videos and MP4 exports end to end — story, settei, e-konte, genga, douga, compositing, voice, sound and master. It ships with Restricted Mode continuity locks, stage review tools and the 12-second illustrated demo [Dew.mp4](Dew.mp4). Install it into Codex, Claude Code, Claude AI Studio, omp, OpenCode or any Agent Skills host with [breaker.sh](breaker.sh).
 
 Use it for:
 - Full short-video production: script, settei, e-konte, animatic, animation, compositing, voice, sound and MP4 master.
@@ -228,6 +228,7 @@ It rejects non-consecutive frames, non-finite poses and invalid contracts, and t
 ```text
 animbreaker/
 ├── SKILL.md                     # Main skill instructions
+├── LICENSE                      # Personal use license
 ├── README.md                    # Overview, demo and usage
 ├── breaker.sh                   # Multi-agent installer
 ├── index.html                   # GitHub Pages landing page
@@ -276,3 +277,41 @@ animbreaker/
 - Final reports state mode, baseline version, actual duration, engine, decisions, unresolved issues and editable assets.
 - Missing render routes or missing required audio are disclosed explicitly; plans, stills, animatics and rendered animation are not conflated.
 - Nothing is published without explicit instruction.
+
+## FAQ
+
+### What is Animbreaker?
+
+Animbreaker is an agent skill for original Three.js anime production. It turns a brief into a short anime scene through script, settei, e-konte, Three.js animation, compositing, voice, sound and MP4 mastering, with cut-by-cut continuity checks.
+
+### Which AI agents are supported?
+
+Codex CLI, Claude Code, Claude AI / Claude AI Studio, omp, OpenCode, and universal Agent Skills hosts. Install into a custom directory with `breaker.sh --dir PATH`. The Claude AI target builds `animbreaker-claude-skill.zip` for upload to Claude.
+
+### How do I install it?
+
+Run the one-line installer:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/akufikri/AnimeBreaker/main/breaker.sh | bash
+```
+
+Or clone the repository and run `./breaker.sh`. See [Install](#install) for targets and options.
+
+### What is Dew.mp4?
+
+Dew.mp4 is a 12-second original anime demo included in the repository: H.264, 960×540, 24 fps, 288 frames, silent. Three stills appear on the live landing page.
+
+### Can I use Animbreaker commercially?
+
+No. It is free for personal, non-commercial use under the [Animbreaker Personal Use License](LICENSE). Selling, reselling, paid distribution, client work, and commercial products need written permission.
+
+### Does it need API keys?
+
+Rendering uses Three.js and ffmpeg. Voice acting optionally uses ElevenLabs and sound effects optionally use Freesound, which need their own accounts when used. The core scripts need only Python and Node.js.
+
+## License
+
+[LICENSE](LICENSE) — Animbreaker Personal Use License 1.0.
+
+Free for personal, non-commercial use. You may copy, modify and run the skill for your own projects. You may not sell, resell, or use it in commercial products, paid services, or client work without written permission. See [LICENSE](LICENSE) for full terms.
