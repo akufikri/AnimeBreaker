@@ -23,10 +23,11 @@ Use it for:
 
 Live at <https://akufikri.github.io/AnimeBreaker/>.
 
-- `index.html` — landing page markup with Tailwind classes.
-- `styles.css` — Tailwind v4 source, design tokens and component styles.
+- `index.html` — landing page markup with Tailwind classes, demo stills, light/dark theme toggle and JSON-LD metadata.
+- `styles.css` — Tailwind v4 source, light and dark design tokens, and component styles.
 - `tailwind.css` — compiled CSS served by GitHub Pages.
 - `package.json` — `npm run build:css` rebuilds `tailwind.css` from `styles.css`.
+- `robots.txt` and `sitemap.xml` — crawler rules and image sitemap for the live page.
 
 Rebuild after changing the page or tokens:
 
@@ -233,6 +234,8 @@ animbreaker/
 ├── styles.css                   # Tailwind v4 source and tokens
 ├── tailwind.css                 # Compiled landing CSS
 ├── package.json                 # Tailwind build scripts
+├── robots.txt                   # Crawler rules and sitemap pointer
+├── sitemap.xml                  # Page and image sitemap
 ├── Dew.mp4                      # 12-second demo video
 ├── agents/
 │   └── openai.yaml              # OpenAI-compatible host metadata

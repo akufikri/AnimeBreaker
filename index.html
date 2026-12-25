@@ -3,17 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Animbreaker — original Three.js anime, cut by cut</title>
-  <meta name="description" content="Animbreaker is an agent skill that turns a brief into a finished Three.js anime short, with a locked reference and evidence checks on every cut.">
+  <title>Animbreaker — Three.js anime agent skill, cut by cut</title>
+  <meta name="description" content="Agent skill that turns a brief into a finished Three.js anime short, with a locked reference and evidence checks on every cut.">
+  <meta name="author" content="akufikri">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://akufikri.github.io/AnimeBreaker/">
   <meta name="theme-color" content="#120f14">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Animbreaker — original Three.js anime, cut by cut">
-  <meta property="og:description" content="A brief in. A finished anime short out. Script, settei, Three.js animation, voice, sound and MP4 master, checked cut by cut.">
+  <meta property="og:site_name" content="Animbreaker">
+  <meta property="og:title" content="Animbreaker — a brief in, a finished anime short out">
+  <meta property="og:description" content="Script, settei, Three.js animation, voice, sound and MP4 master. Every cut checked against one locked reference.">
   <meta property="og:url" content="https://akufikri.github.io/AnimeBreaker/">
   <meta property="og:image" content="https://akufikri.github.io/AnimeBreaker/assets/dew-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Dew, a white rabbit on a lotus pond at sunset, from the Animbreaker demo">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Animbreaker — a brief in, a finished anime short out">
+  <meta name="twitter:description" content="Script, settei, Three.js animation, voice, sound and MP4 master. Every cut checked against one locked reference.">
+  <meta name="twitter:image" content="https://akufikri.github.io/AnimeBreaker/assets/dew-cover.png">
+  <meta name="twitter:image:alt" content="Dew, a white rabbit on a lotus pond at sunset, from the Animbreaker demo">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var theme = "dark";
+      try {
+        var saved = localStorage.getItem("animbreaker-theme");
+        if (saved === "light" || saved === "dark") theme = saved;
+        else if (window.matchMedia("(prefers-color-scheme: light)").matches) theme = "light";
+      } catch (e) {}
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://akufikri.github.io/AnimeBreaker/#website",
+        "url": "https://akufikri.github.io/AnimeBreaker/",
+        "name": "Animbreaker",
+        "description": "Agent skill for original Three.js anime production with cut-by-cut continuity checks.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://akufikri.github.io/AnimeBreaker/#software",
+        "name": "Animbreaker",
+        "description": "Agent skill that turns a brief into a finished Three.js anime short: script, settei, e-konte, animation, voice, sound and MP4 master, checked against one locked reference.",
+        "url": "https://akufikri.github.io/AnimeBreaker/",
+        "codeRepository": "https://github.com/akufikri/AnimeBreaker",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS, Linux, Windows",
+        "programmingLanguage": ["JavaScript", "Python"],
+        "sameAs": ["https://github.com/akufikri/AnimeBreaker"],
+        "author": {
+          "@type": "Person",
+          "name": "akufikri",
+          "url": "https://github.com/akufikri"
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
@@ -32,6 +87,15 @@
       </nav>
 
       <div class="flex items-center gap-2">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="theme-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+        </button>
         <a class="nav-btn hidden sm:inline-flex" href="#install">Get the skill</a>
         <button id="menu-toggle" class="icon-btn md:hidden" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <svg id="menu-open-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
@@ -79,7 +143,7 @@
         </div>
 
         <figure id="demo" class="reveal reveal-2 min-w-0 w-full">
-          <div class="rounded-[20px] border border-line bg-surface p-2 shadow-[0_24px_64px_rgba(0,0,0,0.35)]">
+          <div class="demo-panel rounded-[20px] border border-line bg-surface p-2">
             <div class="flex items-center justify-between px-2 pb-2 pt-1 font-mono text-xs text-muted">
               <span>Dew.mp4</span>
               <span>12s · 24 fps</span>
@@ -95,6 +159,44 @@
             <span>f192 / f288</span>
           </figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section id="stills" class="border-t border-line py-16 md:py-20" aria-labelledby="stills-title">
+      <div class="container-page">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="section-label">Demo stills</p>
+            <h2 id="stills-title" class="mt-3 font-serif text-[32px] leading-[1.1] tracking-[-0.01em] text-ink md:text-[36px]">Three beats from Dew</h2>
+          </div>
+          <p class="font-mono text-xs text-muted">f012 · f156 · f240</p>
+        </div>
+
+        <div class="mt-8 grid gap-4 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+          <figure class="min-w-0">
+            <img class="aspect-video w-full rounded-[12px] border border-line object-cover" src="assets/dew-frame-02.jpg" alt="Dew the white rabbit floating on a lotus pond under a large moon" width="1280" height="720" loading="lazy" decoding="async">
+            <figcaption class="mt-2 flex items-center justify-between gap-2 font-mono text-xs text-muted">
+              <span>f156 · mid shot</span>
+              <span>Moon lake</span>
+            </figcaption>
+          </figure>
+          <div class="grid min-w-0 gap-4">
+            <figure class="min-w-0">
+              <img class="aspect-video w-full rounded-[12px] border border-line object-cover" src="assets/dew-frame-01.jpg" alt="Dew floating above lotus leaves with a golden firefly nearby" width="1280" height="720" loading="lazy" decoding="async">
+              <figcaption class="mt-2 flex items-center justify-between gap-2 font-mono text-xs text-muted">
+                <span>f012 · wide</span>
+                <span>Opening</span>
+              </figcaption>
+            </figure>
+            <figure class="min-w-0">
+              <img class="aspect-video w-full rounded-[12px] border border-line object-cover" src="assets/dew-frame-03.jpg" alt="Close-up of Dew the white rabbit with a golden star clip" width="1280" height="720" loading="lazy" decoding="async">
+              <figcaption class="mt-2 flex items-center justify-between gap-2 font-mono text-xs text-muted">
+                <span>f240 · close</span>
+                <span>Ending</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -230,7 +332,7 @@
           <div class="rounded-[16px] border border-line bg-surface p-2">
             <div class="flex items-center justify-between gap-4 rounded-[8px] bg-bg px-4 py-3">
               <code id="install-command" class="min-w-0 break-all font-mono text-[12px] leading-6 text-ink md:text-[13px]">curl -fsSL https://raw.githubusercontent.com/akufikri/AnimeBreaker/main/breaker.sh | bash</code>
-              <button id="copy-install" class="inline-flex h-9 min-w-[88px] shrink-0 items-center justify-center gap-2 rounded-[8px] border border-line bg-raised px-3 text-sm text-secondary transition-[background-color,border-color,color,transform] duration-150 hover:border-[#3d3542] hover:text-ink active:scale-[0.98]" type="button">
+                <button id="copy-install" class="inline-flex h-9 min-w-[88px] shrink-0 items-center justify-center gap-2 rounded-[8px] border border-line bg-raised px-3 text-sm text-secondary transition-[background-color,border-color,color,transform] duration-150 hover:border-line-hover hover:text-ink active:scale-[0.98]" type="button">
                 <svg id="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="11" height="11" rx="2"/>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
@@ -341,6 +443,27 @@
         selection.removeAllRanges();
         selection.addRange(range);
       }
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+    function syncTheme() {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const label = isLight ? 'Switch to dark theme' : 'Switch to light theme';
+      themeToggle.setAttribute('aria-label', label);
+      themeToggle.setAttribute('title', label);
+      if (themeMeta) themeMeta.setAttribute('content', isLight ? '#f7f3ee' : '#120f14');
+    }
+
+    syncTheme();
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('animbreaker-theme', next);
+      } catch (e) {}
+      syncTheme();
     });
 
     const video = document.getElementById('demo-video');

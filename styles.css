@@ -1,21 +1,63 @@
 @import "tailwindcss";
 @source "./index.html";
 
+:root {
+  color-scheme: dark;
+  --bg: #120f14;
+  --surface: #1a161c;
+  --raised: #221d24;
+  --ink: #f4eee7;
+  --secondary: #b5aca4;
+  --muted: #8c837e;
+  --line: #2c2630;
+  --accent: #ff8d70;
+  --accent-ink: #1b1114;
+  --accent-hover: #ffa188;
+  --raised-hover: #28222b;
+  --line-hover: #3d3542;
+  --nav-btn-hover: #ffffff;
+  --success: #79c9a4;
+  --demo-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f3ee;
+  --surface: #fdfbf7;
+  --raised: #efe8de;
+  --ink: #1f1b18;
+  --secondary: #5e554a;
+  --muted: #746a5f;
+  --line: #e2d8cd;
+  --accent: #e86645;
+  --accent-ink: #1b1114;
+  --accent-hover: #f0785a;
+  --raised-hover: #e7ddd2;
+  --line-hover: #cfc3b5;
+  --nav-btn-hover: #3a332d;
+  --success: #16794a;
+  --demo-shadow: 0 16px 40px rgba(31, 27, 24, 0.12);
+}
+
 @theme {
   --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-bg: #120f14;
-  --color-surface: #1a161c;
-  --color-raised: #221d24;
-  --color-ink: #f4eee7;
-  --color-secondary: #b5aca4;
-  --color-muted: #8c837e;
-  --color-line: #2c2630;
-  --color-accent: #ff8d70;
-  --color-accent-ink: #1b1114;
-  --color-success: #79c9a4;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-hover: var(--accent-hover);
+  --color-raised-hover: var(--raised-hover);
+  --color-line-hover: var(--line-hover);
+  --color-nav-btn-hover: var(--nav-btn-hover);
+  --color-success: var(--success);
 
   --radius-control: 10px;
   --radius-card: 16px;
@@ -26,8 +68,7 @@
 
 @layer base {
   html {
-    background-color: var(--color-bg);
-    color-scheme: dark;
+    background-color: var(--bg);
     scroll-behavior: smooth;
   }
 
@@ -36,12 +77,12 @@
   }
 
   ::selection {
-    background: var(--color-accent);
-    color: var(--color-accent-ink);
+    background: var(--accent);
+    color: var(--accent-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 
@@ -60,11 +101,11 @@
   }
 
   .btn-primary {
-    @apply bg-accent text-accent-ink hover:bg-[#ffa188];
+    @apply bg-accent text-accent-ink hover:bg-accent-hover;
   }
 
   .btn-secondary {
-    @apply border border-line bg-raised text-ink hover:border-[#3d3542] hover:bg-[#28222b];
+    @apply border border-line bg-raised text-ink hover:border-line-hover hover:bg-raised-hover;
   }
 
   .nav-link {
@@ -72,7 +113,7 @@
   }
 
   .nav-btn {
-    @apply inline-flex h-9 items-center justify-center rounded-[8px] bg-ink px-4 text-sm font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98];
+    @apply inline-flex h-9 items-center justify-center rounded-[8px] bg-ink px-4 text-sm font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-nav-btn-hover active:scale-[0.98];
   }
 
   .section-label {
@@ -80,7 +121,27 @@
   }
 
   .icon-btn {
-    @apply inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-line bg-raised text-secondary transition-[background-color,border-color,color] duration-150 hover:border-[#3d3542] hover:text-ink active:scale-[0.98];
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-line bg-raised text-secondary transition-[background-color,border-color,color,transform] duration-150 hover:border-line-hover hover:text-ink active:scale-[0.98];
+  }
+
+  .demo-panel {
+    box-shadow: var(--demo-shadow);
+  }
+
+  .theme-sun {
+    display: block;
+  }
+
+  .theme-moon {
+    display: none;
+  }
+
+  [data-theme="light"] .theme-sun {
+    display: none;
+  }
+
+  [data-theme="light"] .theme-moon {
+    display: block;
   }
 }
 

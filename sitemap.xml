@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://akufikri.github.io/AnimeBreaker/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://akufikri.github.io/AnimeBreaker/assets/dew-cover.png</image:loc>
+      <image:title>Animbreaker — Dew demo cover</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://akufikri.github.io/AnimeBreaker/assets/dew-frame-01.jpg</image:loc>
+      <image:title>Dew opening frame</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://akufikri.github.io/AnimeBreaker/assets/dew-frame-02.jpg</image:loc>
+      <image:title>Dew moon lake frame</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://akufikri.github.io/AnimeBreaker/assets/dew-frame-03.jpg</image:loc>
+      <image:title>Dew close-up frame</image:title>
+    </image:image>
+  </url>
+</urlset>
