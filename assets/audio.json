@@ -1,0 +1,14 @@
+{
+  "version": "audio-v01",
+  "status": "draft",
+  "fps": 24,
+  "cast": [
+    {"character": "Mira", "provider": "ElevenLabs", "language": "en", "direction": "Warm alto, quick breath before relief", "voice_id": null, "model_id": null, "settings": {}, "reference_take": null, "rights": "pending"}
+  ],
+  "dialogue": [
+    {"id": "DX01", "cut": "S01-C003", "character": "Mira", "start": 120, "end": 144, "text": "It's you.", "direction": "Recognition, soften the last word", "take": null, "alignment": null, "file": null}
+  ],
+  "effects": [
+    {"id": "FX01", "cut": "S01-C002", "provider": "Freesound", "event": "right heel plant", "impact_frame": 68, "query": "single sneaker brake wet concrete close", "sound_id": null, "title": null, "creator": null, "source_url": null, "license": null, "license_url": null, "edits": [], "credit": null, "rights": "pending", "file": null}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "baseline": "courier-v01",
+  "unit": "S01-C002",
+  "stage": "motion",
+  "expected": {
+    "design": "Mira-v01, moon clip on anatomical left, indigo coat",
+    "style": "ink-v01, two-tone cel shading",
+    "entry": "running right, empty hands",
+    "exit": "stopped facing right, empty hands",
+    "action": "right heel planted from f20, scarf settles by f71",
+    "frames": "72",
+    "form": "Mira-v01 matching profile and intact bent knee",
+    "acting": "Eyes lead the stop, shoulders relax after braking",
+    "contact": "Right heel grips wet platform with no drift during braking"
+  }
+}

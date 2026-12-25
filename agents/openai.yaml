@@ -1,0 +1,14 @@
+interface:
+  display_name: Animbreaker
+  short_description: Produce anime with continuity checks across cuts
+  default_prompt: Use $animbreaker in Restricted Mode to create a 12-second original
+    anime and check every cut.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,67 @@
+{
+  "id": "S01-C002-v01",
+  "baseline": "courier-v01",
+  "unit": "S01-C002",
+  "stage": "motion",
+  "blockers": [],
+  "observed": {
+    "design": {
+      "value": "",
+      "evidence": ""
+    },
+    "style": {
+      "value": "",
+      "evidence": ""
+    },
+    "entry": {
+      "value": "",
+      "evidence": ""
+    },
+    "exit": {
+      "value": "",
+      "evidence": ""
+    },
+    "action": {
+      "value": "",
+      "evidence": ""
+    },
+    "frames": {
+      "value": "",
+      "evidence": ""
+    },
+    "form": {
+      "value": "",
+      "evidence": ""
+    },
+    "acting": {
+      "value": "",
+      "evidence": ""
+    },
+    "contact": {
+      "value": "",
+      "evidence": ""
+    }
+  },
+  "checks": {
+    "layout": {
+      "target": "Maintain rightward screen direction from C001.",
+      "evidence": "",
+      "rating": null
+    },
+    "identity": {
+      "target": "Keep the moon clip on the character's anatomical left.",
+      "evidence": "",
+      "rating": null
+    },
+    "mechanics": {
+      "target": "Keep the planted heel fixed relative to the platform.",
+      "evidence": "",
+      "rating": null
+    },
+    "spacing": {
+      "target": "Increase pose spacing on acceleration and tighten it while braking.",
+      "evidence": "",
+      "rating": null
+    }
+  }
+}
