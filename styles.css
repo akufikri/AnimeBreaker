@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@source "./index.html";
+
+@theme {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: #120f14;
+  --color-surface: #1a161c;
+  --color-raised: #221d24;
+  --color-ink: #f4eee7;
+  --color-secondary: #b5aca4;
+  --color-muted: #8c837e;
+  --color-line: #2c2630;
+  --color-accent: #ff8d70;
+  --color-accent-ink: #1b1114;
+  --color-success: #79c9a4;
+
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-panel: 20px;
+
+  --ease-out-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1240px] px-6 md:px-8;
+  }
+
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-[10px] px-5 text-[15px] font-medium transition-[transform,background-color,border-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98];
+  }
+
+  .btn-primary {
+    @apply bg-accent text-accent-ink hover:bg-[#ffa188];
+  }
+
+  .btn-secondary {
+    @apply border border-line bg-raised text-ink hover:border-[#3d3542] hover:bg-[#28222b];
+  }
+
+  .nav-link {
+    @apply text-sm text-secondary transition-colors duration-150 hover:text-ink;
+  }
+
+  .nav-btn {
+    @apply inline-flex h-9 items-center justify-center rounded-[8px] bg-ink px-4 text-sm font-medium text-bg transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98];
+  }
+
+  .section-label {
+    @apply font-mono text-xs text-muted;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-line bg-raised text-secondary transition-[background-color,border-color,color] duration-150 hover:border-[#3d3542] hover:text-ink active:scale-[0.98];
+  }
+}
+
+@layer utilities {
+  .reveal {
+    animation: rise 0.5s var(--ease-out-calm) both;
+  }
+
+  .reveal-1 {
+    animation-delay: 60ms;
+  }
+
+  .reveal-2 {
+    animation-delay: 120ms;
+  }
+
+  .reveal-3 {
+    animation-delay: 180ms;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal-1,
+  .reveal-2,
+  .reveal-3 {
+    animation: none;
+  }
+
+  .btn,
+  .nav-link,
+  .nav-btn,
+  .icon-btn {
+    transition-duration: 0.01ms;
+  }
+}

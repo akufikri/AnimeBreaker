@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animbreaker — original Three.js anime, cut by cut</title>
+  <meta name="description" content="Animbreaker is an agent skill that turns a brief into a finished Three.js anime short, with a locked reference and evidence checks on every cut.">
+  <link rel="canonical" href="https://akufikri.github.io/AnimeBreaker/">
+  <meta name="theme-color" content="#120f14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Animbreaker — original Three.js anime, cut by cut">
+  <meta property="og:description" content="A brief in. A finished anime short out. Script, settei, Three.js animation, voice, sound and MP4 master, checked cut by cut.">
+  <meta property="og:url" content="https://akufikri.github.io/AnimeBreaker/">
+  <meta property="og:image" content="https://akufikri.github.io/AnimeBreaker/assets/dew-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tailwind.css">
+</head>
+<body>
+  <header class="sticky top-0 z-50 border-b border-line bg-bg">
+    <div class="container-page flex h-16 items-center justify-between gap-4">
+      <a href="#" class="font-serif text-[20px] leading-none text-ink">Animbreaker</a>
+
+      <nav class="hidden items-center gap-7 md:flex" aria-label="Primary">
+        <a class="nav-link" href="#pipeline">Pipeline</a>
+        <a class="nav-link" href="#continuity">Continuity</a>
+        <a class="nav-link" href="#install">Install</a>
+        <a class="nav-link" href="https://github.com/akufikri/AnimeBreaker" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a class="nav-btn hidden sm:inline-flex" href="#install">Get the skill</a>
+        <button id="menu-toggle" class="icon-btn md:hidden" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg id="menu-open-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="menu-close-icon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" hidden class="border-t border-line bg-bg md:hidden">
+      <nav class="container-page flex flex-col gap-1 py-4" aria-label="Mobile">
+        <a class="rounded-[8px] px-2 py-3 text-[15px] text-secondary transition-colors duration-150 hover:bg-raised hover:text-ink" href="#pipeline">Pipeline</a>
+        <a class="rounded-[8px] px-2 py-3 text-[15px] text-secondary transition-colors duration-150 hover:bg-raised hover:text-ink" href="#continuity">Continuity</a>
+        <a class="rounded-[8px] px-2 py-3 text-[15px] text-secondary transition-colors duration-150 hover:bg-raised hover:text-ink" href="#install">Install</a>
+        <a class="rounded-[8px] px-2 py-3 text-[15px] text-secondary transition-colors duration-150 hover:bg-raised hover:text-ink" href="https://github.com/akufikri/AnimeBreaker" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-btn mt-2 w-full" href="#install">Get the skill</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="relative overflow-hidden">
+      <div class="container-page grid items-center gap-12 py-14 lg:min-h-[calc(100svh-64px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:py-16">
+        <div class="min-w-0 max-w-[34rem]">
+          <p class="section-label reveal">Agent skill · Three.js anime</p>
+          <h1 class="reveal reveal-1 mt-5 font-serif text-[44px] leading-[1.03] tracking-[-0.02em] text-ink sm:text-[56px] lg:text-[68px]">A brief in. A finished anime short out.</h1>
+          <p class="reveal reveal-2 mt-6 max-w-[31rem] text-[18px] leading-[1.6] text-secondary">Animbreaker writes the script, draws the settei, animates the shot in Three.js and masters to MP4. Every cut is checked against one locked reference before it can pass.</p>
+          <div class="reveal reveal-3 mt-8 flex flex-wrap items-center gap-3">
+            <a class="btn btn-primary" href="#install">
+              Install the skill
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M6 13l6 6 6-6"/>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="Dew.mp4" target="_blank" rel="noopener">
+              Watch Dew
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 5l11 7-11 7V5z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <figure id="demo" class="reveal reveal-2 min-w-0 w-full">
+          <div class="rounded-[20px] border border-line bg-surface p-2 shadow-[0_24px_64px_rgba(0,0,0,0.35)]">
+            <div class="flex items-center justify-between px-2 pb-2 pt-1 font-mono text-xs text-muted">
+              <span>Dew.mp4</span>
+              <span>12s · 24 fps</span>
+            </div>
+            <div class="aspect-video overflow-hidden rounded-[12px] bg-black">
+              <video id="demo-video" class="block h-full max-w-full w-full object-cover" autoplay muted loop playsinline poster="assets/dew-poster.jpg" width="960" height="540" aria-label="Dew, a 12-second original anime demo">
+                <source src="Dew.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <figcaption class="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-xs text-muted">
+            <span>Dew — original demo</span>
+            <span>f192 / f288</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="pipeline" class="border-t border-line py-24 md:py-32">
+      <div class="container-page grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+        <div class="min-w-0">
+          <p class="section-label">Pipeline</p>
+          <h2 class="mt-4 font-serif text-[36px] leading-[1.08] tracking-[-0.015em] text-ink md:text-[48px]">Four stages. Every one gated by evidence.</h2>
+          <p class="mt-5 max-w-[28rem] text-[16px] leading-[1.65] text-secondary">Restricted Mode freezes the baseline before variants exist, then holds each stage to its own checks. Missing evidence blocks; it does not pass quietly.</p>
+        </div>
+
+        <ol class="min-w-0 border-t border-line">
+          <li class="grid gap-3 border-b border-line py-6 md:grid-cols-[112px_minmax(0,1fr)] md:gap-6">
+            <span class="font-mono text-xs text-muted md:pt-1">pre</span>
+            <div>
+              <h3 class="text-[16px] font-medium text-ink">Pre-production</h3>
+              <p class="mt-2 max-w-[40rem] text-[15px] leading-[1.65] text-secondary">Kyakuhon, settei turnarounds, hero frame, e-konte and a timed animatic.</p>
+              <p class="mt-3 font-mono text-xs text-muted">story · settei · board · timing</p>
+            </div>
+          </li>
+          <li class="grid gap-3 border-b border-line py-6 md:grid-cols-[112px_minmax(0,1fr)] md:gap-6">
+            <span class="font-mono text-xs text-muted md:pt-1">motion</span>
+            <div>
+              <h3 class="text-[16px] font-medium text-ink">Layout, genga, douga</h3>
+              <p class="mt-2 max-w-[40rem] text-[15px] leading-[1.65] text-secondary">Blocking, rough keys, cleanup and timed Three.js motion with contact checks.</p>
+              <p class="mt-3 font-mono text-xs text-muted">layout · identity · mechanics · spacing</p>
+            </div>
+          </li>
+          <li class="grid gap-3 border-b border-line py-6 md:grid-cols-[112px_minmax(0,1fr)] md:gap-6">
+            <span class="font-mono text-xs text-muted md:pt-1">finish</span>
+            <div>
+              <h3 class="text-[16px] font-medium text-ink">Shiage and satsuei</h3>
+              <p class="mt-2 max-w-[40rem] text-[15px] leading-[1.65] text-secondary">Painted backgrounds, cel lighting, compositing, camera and effects.</p>
+              <p class="mt-3 font-mono text-xs text-muted">color · background · composite · stability</p>
+            </div>
+          </li>
+          <li class="grid gap-3 border-b border-line py-6 md:grid-cols-[112px_minmax(0,1fr)] md:gap-6">
+            <span class="font-mono text-xs text-muted md:pt-1">master</span>
+            <div>
+              <h3 class="text-[16px] font-medium text-ink">Editing and mastering</h3>
+              <p class="mt-2 max-w-[40rem] text-[15px] leading-[1.65] text-secondary">Edit, afureco, voice, Foley, H.264/AAC export and playback verification.</p>
+              <p class="mt-3 font-mono text-xs text-muted">edit · sound · delivery · playback</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="continuity" class="border-y border-line bg-surface py-24 md:py-32">
+      <div class="container-page grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div class="min-w-0">
+          <p class="section-label">Continuity</p>
+          <h2 class="mt-4 font-serif text-[36px] leading-[1.08] tracking-[-0.015em] text-ink md:text-[48px]">The baseline is locked before the first frame.</h2>
+          <p class="mt-5 max-w-[30rem] text-[16px] leading-[1.65] text-secondary">One canonical design sheet, style frame and shot plan stay versioned through retries and sessions. The reviewer compares the actual take to that lock and records what it inspected. A seed alone never proves identity.</p>
+          <ul class="mt-8 space-y-3 border-t border-line pt-6 text-[14px] leading-[1.5] text-secondary">
+            <li class="flex gap-3">
+              <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+              <span>Restricted Mode is on by default. Standard Mode only runs when asked.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+              <span>Every applicable unit needs a PASS before its stage is complete.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+              <span>Baselines never change to clear a failure. Repairs are rechecked downstream.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="min-w-0 rounded-[16px] border border-line bg-bg p-6 md:p-7">
+          <div class="flex items-start justify-between gap-4 border-b border-line pb-5">
+            <div>
+              <p class="font-mono text-xs text-muted">S01-C002 · motion</p>
+              <p class="mt-1 font-mono text-sm text-ink">courier-v01</p>
+            </div>
+            <span class="inline-flex items-center gap-2 font-mono text-xs text-success">
+              <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              PASS
+            </span>
+          </div>
+
+          <dl class="divide-y divide-line">
+            <div class="grid gap-1 py-4 md:grid-cols-[96px_minmax(0,1fr)] md:gap-4">
+              <dt class="font-mono text-xs text-muted">design</dt>
+              <dd class="text-[14px] leading-[1.55] text-ink">Mira-v01, moon clip on anatomical left, indigo coat</dd>
+            </div>
+            <div class="grid gap-1 py-4 md:grid-cols-[96px_minmax(0,1fr)] md:gap-4">
+              <dt class="font-mono text-xs text-muted">action</dt>
+              <dd class="text-[14px] leading-[1.55] text-ink">Right heel planted from f20, scarf settles by f71</dd>
+            </div>
+            <div class="grid gap-1 py-4 md:grid-cols-[96px_minmax(0,1fr)] md:gap-4">
+              <dt class="font-mono text-xs text-muted">contact</dt>
+              <dd class="text-[14px] leading-[1.55] text-ink">Right heel grips wet platform with no drift during braking</dd>
+            </div>
+            <div class="grid gap-1 py-4 md:grid-cols-[96px_minmax(0,1fr)] md:gap-4">
+              <dt class="font-mono text-xs text-muted">exit</dt>
+              <dd class="text-[14px] leading-[1.55] text-ink">Stopped facing right, empty hands</dd>
+            </div>
+          </dl>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-5 font-mono text-xs text-muted">
+            <span>4/4 checks · baseline locked</span>
+            <span>Restricted Mode</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="py-24 md:py-32">
+      <div class="container-page grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div class="min-w-0">
+          <p class="section-label">Install</p>
+          <h2 class="mt-4 font-serif text-[36px] leading-[1.08] tracking-[-0.015em] text-ink md:text-[48px]">One command. Every agent.</h2>
+          <p class="mt-5 max-w-[29rem] text-[16px] leading-[1.65] text-secondary">The installer copies the skill into local agent directories and builds a Claude AI upload zip. It needs bash and curl or git.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+            <a class="inline-flex items-center gap-2 text-ink underline decoration-line underline-offset-4 transition-colors duration-150 hover:decoration-ink" href="https://github.com/akufikri/AnimeBreaker/blob/main/breaker.sh" target="_blank" rel="noopener">
+              Read breaker.sh
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8"/>
+              </svg>
+            </a>
+            <a class="inline-flex items-center gap-2 text-secondary underline decoration-line underline-offset-4 transition-colors duration-150 hover:text-ink hover:decoration-ink" href="https://github.com/akufikri/AnimeBreaker/releases/tag/v1.0.1" target="_blank" rel="noopener">
+              Release v1.0.1
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="min-w-0">
+          <div class="rounded-[16px] border border-line bg-surface p-2">
+            <div class="flex items-center justify-between gap-4 rounded-[8px] bg-bg px-4 py-3">
+              <code id="install-command" class="min-w-0 break-all font-mono text-[12px] leading-6 text-ink md:text-[13px]">curl -fsSL https://raw.githubusercontent.com/akufikri/AnimeBreaker/main/breaker.sh | bash</code>
+              <button id="copy-install" class="inline-flex h-9 min-w-[88px] shrink-0 items-center justify-center gap-2 rounded-[8px] border border-line bg-raised px-3 text-sm text-secondary transition-[background-color,border-color,color,transform] duration-150 hover:border-[#3d3542] hover:text-ink active:scale-[0.98]" type="button">
+                <svg id="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <svg id="check-icon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12l5 5L20 7"/>
+                </svg>
+                <span id="copy-label">Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            <div>
+              <p class="text-sm text-ink">Codex CLI</p>
+              <p class="mt-1 break-all font-mono text-xs text-muted">~/.codex/skills/animbreaker</p>
+            </div>
+            <div>
+              <p class="text-sm text-ink">Claude Code</p>
+              <p class="mt-1 break-all font-mono text-xs text-muted">~/.claude/skills/animbreaker</p>
+            </div>
+            <div>
+              <p class="text-sm text-ink">Claude AI / Studio</p>
+              <p class="mt-1 break-all font-mono text-xs text-muted">animbreaker-claude-skill.zip</p>
+            </div>
+            <div>
+              <p class="text-sm text-ink">omp</p>
+              <p class="mt-1 break-all font-mono text-xs text-muted">~/.omp/agent/skills/animbreaker</p>
+            </div>
+            <div>
+              <p class="text-sm text-ink">OpenCode</p>
+              <p class="mt-1 break-all font-mono text-xs text-muted">~/.config/opencode/skills/animbreaker</p>
+            </div>
+            <div>
+              <p class="text-sm text-ink">Other agents</p>
+              <p class="mt-1 break-all font-mono text-xs text-muted">~/.agents/skills/animbreaker</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line py-10">
+    <div class="container-page flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p class="font-serif text-[20px] text-ink">Animbreaker</p>
+        <p class="mt-1 text-sm text-secondary">An agent skill for original Three.js anime production.</p>
+      </div>
+      <nav class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-secondary" aria-label="Footer">
+        <a class="transition-colors duration-150 hover:text-ink" href="https://github.com/akufikri/AnimeBreaker" target="_blank" rel="noopener">GitHub</a>
+        <a class="transition-colors duration-150 hover:text-ink" href="https://github.com/akufikri/AnimeBreaker/releases" target="_blank" rel="noopener">Releases</a>
+        <a class="transition-colors duration-150 hover:text-ink" href="https://github.com/akufikri/AnimeBreaker/blob/main/README.md" target="_blank" rel="noopener">README</a>
+        <a class="transition-colors duration-150 hover:text-ink" href="Dew.mp4" target="_blank" rel="noopener">Demo</a>
+      </nav>
+    </div>
+    <div class="container-page mt-8 flex items-center justify-between border-t border-line pt-6 font-mono text-xs text-muted">
+      <span>Dew.mp4 · 12s · 24 fps</span>
+      <span>f287 · end of reel</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuOpenIcon = document.getElementById('menu-open-icon');
+    const menuCloseIcon = document.getElementById('menu-close-icon');
+
+    function setMenu(open) {
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      mobileMenu.hidden = !open;
+      menuOpenIcon.classList.toggle('hidden', open);
+      menuCloseIcon.classList.toggle('hidden', !open);
+    }
+
+    menuToggle.addEventListener('click', () => {
+      setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+
+    const copyButton = document.getElementById('copy-install');
+    const copyLabel = document.getElementById('copy-label');
+    const copyIcon = document.getElementById('copy-icon');
+    const checkIcon = document.getElementById('check-icon');
+    const installCommand = document.getElementById('install-command');
+
+    copyButton.addEventListener('click', async () => {
+      const text = installCommand.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        copyLabel.textContent = 'Copied';
+        copyIcon.classList.add('hidden');
+        checkIcon.classList.remove('hidden');
+        window.setTimeout(() => {
+          copyLabel.textContent = 'Copy';
+          copyIcon.classList.remove('hidden');
+          checkIcon.classList.add('hidden');
+        }, 1800);
+      } catch {
+        copyLabel.textContent = 'Select';
+        const range = document.createRange();
+        range.selectNodeContents(installCommand);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+    });
+
+    const video = document.getElementById('demo-video');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.removeAttribute('autoplay');
+      video.pause();
+    }
+  </script>
+</body>
+</html>

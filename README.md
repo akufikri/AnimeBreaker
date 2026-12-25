@@ -19,6 +19,22 @@ Use it for:
 | `assets/dew-cover.png` | README cover illustration |
 | `assets/dew-poster.jpg` | Clean demo still |
 
+## Landing page
+
+Live at <https://akufikri.github.io/AnimeBreaker/>.
+
+- `index.html` — landing page markup with Tailwind classes.
+- `styles.css` — Tailwind v4 source, design tokens and component styles.
+- `tailwind.css` — compiled CSS served by GitHub Pages.
+- `package.json` — `npm run build:css` rebuilds `tailwind.css` from `styles.css`.
+
+Rebuild after changing the page or tokens:
+
+```bash
+npm install
+npm run build:css
+```
+
 ## Install
 
 One command installs the skill into Codex CLI, Claude Code, omp, OpenCode and the universal Agent Skills directory, and builds the Claude AI upload package:
@@ -213,6 +229,10 @@ animbreaker/
 ├── SKILL.md                     # Main skill instructions
 ├── README.md                    # Overview, demo and usage
 ├── breaker.sh                   # Multi-agent installer
+├── index.html                   # GitHub Pages landing page
+├── styles.css                   # Tailwind v4 source and tokens
+├── tailwind.css                 # Compiled landing CSS
+├── package.json                 # Tailwind build scripts
 ├── Dew.mp4                      # 12-second demo video
 ├── agents/
 │   └── openai.yaml              # OpenAI-compatible host metadata
@@ -238,6 +258,7 @@ animbreaker/
 
 ## Requirements
 
+- Node.js and npm to rebuild the landing CSS; `npm run build:css`.
 - Bash, plus `curl` or `git`, for `breaker.sh`; `zip` or Python 3 to build the Claude upload package.
 - Python 3.11+ for `check.py`; Python 3 for `timeline.py`.
 - Node.js for `motion.mjs` and `performance.mjs`.
