@@ -29,9 +29,9 @@
   --secondary: #5e554a;
   --muted: #746a5f;
   --line: #e2d8cd;
-  --accent: #e86645;
-  --accent-ink: #1b1114;
-  --accent-hover: #f0785a;
+  --accent: #b84325;
+  --accent-ink: #ffffff;
+  --accent-hover: #a53c22;
   --raised-hover: #e7ddd2;
   --line-hover: #cfc3b5;
   --nav-btn-hover: #3a332d;
@@ -122,6 +122,10 @@
 
   .icon-btn {
     @apply inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-line bg-raised text-secondary transition-[background-color,border-color,color,transform] duration-150 hover:border-line-hover hover:text-ink active:scale-[0.98];
+  }
+
+  .star-btn {
+    @apply inline-flex h-9 w-9 items-center justify-center gap-2 rounded-[8px] border border-line bg-raised px-0 text-sm text-secondary transition-[background-color,border-color,color,transform] duration-150 hover:border-line-hover hover:text-ink active:scale-[0.98] sm:w-auto sm:px-3;
   }
 
   .demo-panel {
