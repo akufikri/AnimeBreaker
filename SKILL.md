@@ -1,6 +1,6 @@
 ---
 name: animbreaker
-description: Produce, direct, revise and assess original Three.js anime videos and MP4 exports from story to master. Use for 2D-to-3D character fidelity, expressive acting, reactive surfaces, anime scripts, settei, e-konte, animatics, shot prompts, genga, douga, compositing, ElevenLabs voice acting, Freesound effects, afureco, continuity review, Restricted Mode or Laya-MLX anime scoring.
+description: Produce, direct, revise and assess original Three.js anime videos and MP4 exports from story to master, including the 12-second demo Dew.mp4. Use for 2D-to-3D character fidelity, expressive acting, reactive surfaces, anime scripts, settei, e-konte, animatics, shot prompts, genga, douga, compositing, ElevenLabs voice acting, Freesound effects, afureco, continuity review, Restricted Mode or Laya-MLX anime scoring.
 ---
 
 # Animbreaker
