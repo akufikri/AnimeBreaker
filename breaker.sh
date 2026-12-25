@@ -208,7 +208,7 @@ copy_skill() {
   rm -rf "$TMP_STAGE"
   mkdir -p "$TMP_STAGE"
   cp -R "$src/." "$TMP_STAGE/"
-  rm -rf "$TMP_STAGE/.git" "$TMP_STAGE/.DS_Store" "$TMP_STAGE/.gitignore"
+  rm -rf "$TMP_STAGE/.git" "$TMP_STAGE/.DS_Store" "$TMP_STAGE/.gitignore" "$TMP_STAGE/node_modules"
   find "$TMP_STAGE" -name '.DS_Store' -delete 2>/dev/null || true
   if [[ -e "$dest" && "$BACKUP" -eq 1 ]]; then
     local backup_dir="${HOME}/.cache/animbreaker/backups"
@@ -268,7 +268,7 @@ build_claude_zip() {
   tmp="$(mktemp -d "${TMPDIR:-/tmp}/animbreaker-zip.XXXXXX")"
   mkdir -p "$tmp/$SKILL_NAME"
   cp -R "$SRC/." "$tmp/$SKILL_NAME/"
-  rm -rf "$tmp/$SKILL_NAME/.git" "$tmp/$SKILL_NAME/.DS_Store" "$tmp/$SKILL_NAME/.gitignore"
+  rm -rf "$tmp/$SKILL_NAME/.git" "$tmp/$SKILL_NAME/.DS_Store" "$tmp/$SKILL_NAME/.gitignore" "$tmp/$SKILL_NAME/node_modules"
   find "$tmp/$SKILL_NAME" -name '.DS_Store' -delete 2>/dev/null || true
   mkdir -p "$(dirname "$out")"
   rm -f "$out"

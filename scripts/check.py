@@ -5,6 +5,7 @@ import platform
 from pathlib import Path
 
 STAGES = {
+    "draw": ["construction", "likeness", "anatomy", "finish"],
     "pre": ["story", "settei", "board", "timing"],
     "motion": ["layout", "identity", "mechanics", "spacing"],
     "finish": ["color", "background", "composite", "stability"],
@@ -67,6 +68,7 @@ def review(data, agent=None):
 
 
 LOCKS = {
+    "draw": ("silhouette", "face", "hands", "costume", "palette"),
     "pre": ("design", "style", "sequence", "timing", "reference"),
     "motion": ("design", "style", "entry", "exit", "action", "frames", "form", "acting", "contact"),
     "finish": ("design", "style", "entry", "exit", "lighting", "frames", "camera", "effects"),
@@ -119,7 +121,15 @@ def main():
     report = review(data, agent)
     report["mode"] = args.mode
     if args.lock:
-        restrict(data, json.loads(args.lock.read_text(encoding="utf8")), report)
+        lock = json.loads(args.lock.read_text(encoding="utf8"))
+        restrict(data, lock, report)
+        if data["stage"] == "draw":
+            from draw import compare_drawings
+            errors, offsets = compare_drawings(lock, data, args.file.parent)
+            report["landmark_offsets"] = offsets
+            report["lock_errors"].extend(errors)
+            if errors:
+                report["decision"] = "BLOCK"
     print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
     return 0 if report["decision"] == "PASS" else 1
 

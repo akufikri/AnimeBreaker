@@ -1,9 +1,10 @@
 # Review protocol
 
-Copy assets/review.json for each versioned unit. Set id to the take revision and unit to the stable scene, cut or export ID. Replace all example data. Use exactly four checks from the relevant row.
+For Draw copy assets/draw-review.json and assets/draw-lock.json instead of the generic templates. Name the project copies review.json and lock.json. Follow references/draw.md for image evidence and measurements. For other stages copy assets/review.json for each versioned unit. Set id to the take revision and unit to the stable scene, cut or export ID. Replace all example data. Use exactly four checks from the relevant row.
 
 | Stage | Check keys | Evidence in key order |
 |---|---|---|
+| draw | construction, likeness, anatomy, finish | construction guides, matched angles, joints and grip, clean ink and material shading |
 | pre | story, settei, board, timing | script cause and effect, reference traits, panel continuity, frame budget and dialogue room |
 | motion | layout, identity, mechanics, spacing | perspective and silhouette, model comparison, contact and weight, pose progression |
 | finish | color, background, composite, stability | lighting swatches, horizon and scale, masks and shadows, temporal line and texture changes |
@@ -13,10 +14,11 @@ Write a testable target and concise evidence with panel IDs, frames or timestamp
 
 ## Restricted checks
 
-Create a separate baseline from assets/lock.json before each unit's production. Use the same project baseline version across units. Keep baseline, stage and unit identical across each lock and its review. Store these required expected fields as nonempty strings.
+Create a separate baseline from the applicable lock template before each unit's production. Use the same project baseline version across units. Keep baseline, stage and unit identical across each lock and its review. Store these required expected fields as nonempty strings.
 
 | Stage | Required fields |
 |---|---|
+| draw | silhouette, face, hands, costume, palette |
 | pre | design, style, sequence, timing, reference |
 | motion | design, style, entry, exit, action, frames, form, acting, contact |
 | finish | design, style, entry, exit, lighting, frames, camera, effects |

@@ -1,0 +1,101 @@
+{
+  "stage": "draw",
+  "unit": "S01-Mira",
+  "baseline": "Mira-v01",
+  "expected": {
+    "silhouette": "short flared rain cape, exposed boots",
+    "face": "amber iris, moon clip on anatomical left",
+    "hands": "five digits per hand, right-hand case grip",
+    "costume": "indigo coat, copper toggle",
+    "palette": "indigo #31345D, amber #F2AB41, copper #B86749"
+  },
+  "views": {
+    "head-front": {
+      "origin": [
+        200,
+        20
+      ],
+      "end": [
+        200,
+        420
+      ],
+      "tolerance": 0.025,
+      "points": {
+        "leftPupil": [
+          267,
+          242
+        ],
+        "rightPupil": [
+          133,
+          242
+        ],
+        "nose": [
+          200,
+          301
+        ],
+        "mouth": [
+          200,
+          346
+        ]
+      }
+    },
+    "body-front": {
+      "origin": [
+        400,
+        80
+      ],
+      "end": [
+        400,
+        1440
+      ],
+      "tolerance": 0.02,
+      "points": {
+        "leftShoulder": [
+          550,
+          345
+        ],
+        "rightShoulder": [
+          250,
+          345
+        ],
+        "pelvis": [
+          400,
+          769
+        ],
+        "leftKnee": [
+          465,
+          1100
+        ]
+      }
+    },
+    "head-three-quarter": {
+      "origin": [
+        210,
+        20
+      ],
+      "end": [
+        210,
+        420
+      ],
+      "tolerance": 0.03,
+      "points": {
+        "nearPupil": [
+          165,
+          240
+        ],
+        "farPupil": [
+          289,
+          236
+        ],
+        "nose": [
+          270,
+          302
+        ],
+        "mouth": [
+          251,
+          342
+        ]
+      }
+    }
+  }
+}

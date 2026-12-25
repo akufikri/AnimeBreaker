@@ -1,0 +1,90 @@
+{
+  "stage": "draw",
+  "unit": "S01-Mira",
+  "baseline": "Mira-v01",
+  "id": "Mira-draw-v02",
+  "blockers": [],
+  "observed": {
+    "silhouette": {
+      "value": "",
+      "evidence": ""
+    },
+    "face": {
+      "value": "",
+      "evidence": ""
+    },
+    "hands": {
+      "value": "",
+      "evidence": ""
+    },
+    "costume": {
+      "value": "",
+      "evidence": ""
+    },
+    "palette": {
+      "value": "",
+      "evidence": ""
+    }
+  },
+  "sheets": {
+    "construction": "",
+    "ink": "",
+    "color": "",
+    "turnaround": "",
+    "details": ""
+  },
+  "views": {
+    "head-front": {
+      "origin": null,
+      "end": null,
+      "points": {
+        "leftPupil": null,
+        "rightPupil": null,
+        "nose": null,
+        "mouth": null
+      }
+    },
+    "body-front": {
+      "origin": null,
+      "end": null,
+      "points": {
+        "leftShoulder": null,
+        "rightShoulder": null,
+        "pelvis": null,
+        "leftKnee": null
+      }
+    },
+    "head-three-quarter": {
+      "origin": null,
+      "end": null,
+      "points": {
+        "nearPupil": null,
+        "farPupil": null,
+        "nose": null,
+        "mouth": null
+      }
+    }
+  },
+  "checks": {
+    "construction": {
+      "target": "Solid volumes and consistent projection",
+      "evidence": "",
+      "rating": null
+    },
+    "likeness": {
+      "target": "Same identity across headings and pitch",
+      "evidence": "",
+      "rating": null
+    },
+    "anatomy": {
+      "target": "Correct joints, handedness and grip",
+      "evidence": "",
+      "rating": null
+    },
+    "finish": {
+      "target": "Clean tapered ink, readable values and stable cel shadows",
+      "evidence": "",
+      "rating": null
+    }
+  }
+}

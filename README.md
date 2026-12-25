@@ -2,10 +2,11 @@
 
 [![Animbreaker cover — Dew, a 12-second original anime demo](assets/dew-cover.png)](Dew.mp4)
 
-Animbreaker is an agent skill for creating, directing, revising and auditing original Three.js anime videos and MP4 exports end to end — story, settei, e-konte, genga, douga, compositing, voice, sound and master. It ships with Restricted Mode continuity locks, stage review tools and the 12-second illustrated demo [Dew.mp4](Dew.mp4). Install it into Codex, Claude Code, Claude AI Studio, omp, OpenCode or any Agent Skills host with [breaker.sh](breaker.sh).
+Animbreaker is an agent skill for creating, directing, revising and auditing original Three.js anime videos and MP4 exports end to end — character drawing, story, settei, e-konte, genga, douga, compositing, voice, sound and master. DRAW mode locks character construction and turnarounds before 3D modeling; Restricted Mode locks continuity through every stage. It ships with review scripts, sheet templates and the 12-second illustrated demo [Dew.mp4](Dew.mp4). Install it into Codex, Claude Code, Claude AI Studio, omp, OpenCode or any Agent Skills host with [breaker.sh](breaker.sh).
 
-Use it for:
-- Full short-video production: script, settei, e-konte, animatic, animation, compositing, voice, sound and MP4 master.
+ Use it for:
+ - Character design and DRAW mode: anatomical construction, line art, color, expressions, hands, turnarounds and 2D-to-3D fidelity checks before modeling.
+ - Full short-video production: script, settei, e-konte, animatic, animation, compositing, voice, sound and MP4 master.
 - Audits of existing scripts, prompts, animatics or rendered exports.
 - Single-stage deliverables such as a kyakuhon, shot prompt, continuity review or audio plan.
 
@@ -91,7 +92,40 @@ Prompt shapes:
 
 The skill responds in your language. Production instructions, prompt templates and internal records are written in English.
 
-## Modes
+ ## Modes
+
+### DRAW mode
+
+Mode: `DRAW` focuses on character design quality before 3D modeling and animation. It runs once per new or revised featured character. For a drawing-only request it delivers the character sheets and review, then stops. For a full video it runs automatically before modeling a new featured character, and the Three.js mesh is compared against the accepted sheets before production cuts render.
+
+Flow: Text Description → Character Concept → Silhouette Exploration → Anatomical Construction → Base Sketch → Facial & Hand Details → Line Art & Inking → Color & Shading → Character Turnaround → Design Validation → Character Design Lock → Three.js Modeling → 2D vs 3D Validation → Animation Production. Failed Design Validation loops back to Base Sketch.
+
+Construction rules:
+
+- Head proportion: `N = B / H`, where `B` is full body height and `H` is head height without hair. A 1360 px body with a 200 px head gives 6.8 heads. Do not enforce that example across styles; chibi, stylized anime and semi-realistic values differ.
+- Front face width: `W = 2M + 2E + G`, where `M` is outer margin, `E` is one eye aperture width and `G` is inter-eye gap.
+- Three-quarter and profile views: compress the receding eye with the skull, let the nose occlude it when appropriate, and show more crown when looking down or more chin underside when looking up.
+- Checked areas include skull volume and perspective, eyes (iris, pupil, sclera, lid, highlight), eyebrows, face planes, hair growth and clumps, hands (palm, thumb, knuckles, joints), rib cage, pelvis, limbs, clothing folds and seams, line weight and cel shading.
+- Five mandatory sheet roles: construction, clean ink, final color, turnaround (front, three-quarter, profile, back) and detail studies (eyes, hands, expressions, head angles, hero prop, material swatches).
+- Validation uses independently annotated landmarks normalised against each panel axis, so translation, rotation and uniform scale do not hide a proportion error. Default tolerances: front face `2.5%`, body proportion landmarks `2%`, three-quarter face `3%`. The helper checks sheet file presence and annotated coordinates only; visual inspection of the artwork is still required.
+- Copy `assets/draw-lock.json` and `assets/draw-review.json` into the project before validation. Replace every sample coordinate, trait and sheet path. Missing sheets or landmarks block the review.
+
+Example DRAW prompt:
+
+```text
+Use $animbreaker in DRAW mode with Restricted Mode on.
+
+Create an original fire wizard character.
+Style: Stylized 3D anime
+Hair: Layered orange hair
+Eyes: Amber with detailed iris highlights
+Outfit: Crimson wizard cloak with gold embroidery
+Personality: Confident and mischievous
+
+Generate anatomical construction, base sketch, clean line art, final color,
+character turnaround, facial expression sheet, hand anatomy sheet and costume details.
+Validate character proportions and identity. Do not proceed to animation.
+```
 
 ### Restricted Mode (default)
 
@@ -100,8 +134,9 @@ Enforces reference integrity and continuity before any PASS:
 - Resolves existing references and the latest accepted project version first.
 - Freezes a versioned baseline, reference set and timeline per stage and unit.
 - Stores one lock file per stage/unit; never derives a baseline from the take under review.
-- Requires reference comparison plus baseline verification on every applicable check.
-- Keeps model version, references, aspect ratio, fps and supported generator settings recorded.
+ - Requires reference comparison plus baseline verification on every applicable check.
+ - In DRAW mode, compares annotated landmark geometry against the frozen design lock and blocks missing sheets or out-of-tolerance proportions.
+ - Keeps model version, references, aspect ratio, fps and supported generator settings recorded.
 - Blocks completion on missing evidence, conflicting locks, failed timeline checks or unresolved defects.
 - Reuses exit states across cuts and records intentional discontinuities with cut ID and cause.
 
@@ -113,6 +148,7 @@ Available only on explicit request. Keeps rubric checks and critical blockers bu
 
 | Stage | Work | Review keys |
 | --- | --- | --- |
+| Draw | Silhouette, anatomical construction, base sketch, line art, color, turnaround and detail sheets; 2D-to-3D fidelity gate | `draw`: `construction`, `likeness`, `anatomy`, `finish` |
 | Pre-production | Kyakuhon, settei turnarounds, hero frame, e-konte, timed animatic | `pre`: `story`, `settei`, `board`, `timing` |
 | Layout, genga, douga | Blocking, rough keys, cleanup, timing, Three.js shot motion | `motion`: `layout`, `identity`, `mechanics`, `spacing` |
 | Shiage and satsuei | Backgrounds, lighting, compositing, camera and effects | `finish`: `color`, `background`, `composite`, `stability` |
@@ -138,14 +174,28 @@ Cut ranges are zero-based and end-exclusive. The script checks planned frame cou
 ### Stage review
 
 ```bash
-python3 scripts/check.py /path/review.json --mode restricted --lock /path/lock.json
-python3 scripts/check.py /path/review.json --mode standard
-```
+ python3 scripts/check.py /path/review.json --mode restricted --lock /path/lock.json
+ python3 scripts/check.py /path/review.json --mode standard
+ ```
+
+DRAW reviews copy `assets/draw-review.json` and `assets/draw-lock.json` instead of the generic templates. `scripts/check.py` adds `scripts/draw.py` landmark comparison, reports `landmark_offsets` and `lock_errors`, and blocks missing sheets or annotations. The comparison works on manually annotated pixel coordinates; automatic pixel landmark detection is not included.
 
 Options:
-- `--engine laya` (default): local Laya-MLX review on Apple Silicon macOS. Requires the `laya_mlx` package.
-- `--engine reviewer`: rubric reviewer path using supplied evidence and ratings; disclose the fallback.
-- `--mode restricted|standard` (default: `restricted`). Restricted requires `--lock <baseline.json>`.
+ - `--engine laya` (default): local [Laya-MLX](https://github.com/mizorewww/laya-mlx) review on Apple Silicon macOS. Requires `pip install laya-mlx`.
+ - `--engine reviewer`: rubric reviewer path using supplied evidence and ratings; disclose the fallback.
+ - `--mode restricted|standard` (default: `restricted`). Restricted requires `--lock <baseline.json>`.
+
+### Laya-MLX reviewer
+
+`scripts/check.py` uses [Laya-MLX](https://github.com/mizorewww/laya-mlx) by default for local rubric scoring on Apple Silicon macOS. Laya is an open-weight typed-decision runtime: it returns calibrated scores and confidence from one forward pass, with no text generation, PyTorch or cloud API. It runs natively on MLX and takes 7–14 ms per short decision on M3 Max.
+
+Requirements: Apple Silicon, macOS 14+, Python 3.11+.
+
+```bash
+pip install laya-mlx
+```
+
+The default checkpoint is `aac6fef/laya-multilingual-mlx`. The first load downloads the weights; later inference runs locally. Use `--engine reviewer` when Laya is unavailable or when a deterministic rubric pass is needed, and disclose the fallback in the review report. Laya confidence does not guarantee task accuracy; visual and annotated evidence still determine DRAW and Restricted decisions.
 
 Exit code is `0` on `PASS`; non-zero on `REVISE`, `REVIEW` or `BLOCK`. Reported decisions:
 
@@ -185,9 +235,10 @@ Example review payload:
 }
 ```
 
-Lock keys by stage:
+ Lock keys by stage:
 
-- `pre`: `design`, `style`, `sequence`, `timing`, `reference`
+ - `draw`: `silhouette`, `face`, `hands`, `costume`, `palette`
+ - `pre`: `design`, `style`, `sequence`, `timing`, `reference`
 - `motion`: `design`, `style`, `entry`, `exit`, `action`, `frames`, `form`, `acting`, `contact`
 - `finish`: `design`, `style`, `entry`, `exit`, `lighting`, `frames`, `camera`, `effects`
 - `master`: `sequence`, `timing`, `size`, `audio`
@@ -240,20 +291,24 @@ animbreaker/
 ├── Dew.mp4                      # 12-second demo video
 ├── agents/
 │   └── openai.yaml              # OpenAI-compatible host metadata
-├── references/
-│   ├── three.md                 # Three.js production and MP4 delivery
-│   ├── performance.md           # Design fidelity, acting, contact, lighting
-│   ├── checker.md               # Review protocol and Restricted checks
-│   └── audio.md                 # Voice, Foley, mixing and credits
-├── scripts/
-│   ├── timeline.py              # Cut list and CFR master validation
-│   ├── check.py                 # Stage review and lock enforcement
-│   ├── motion.mjs               # Motion and contact audit
-│   └── performance.mjs          # Face and grass helpers
-└── assets/
-    ├── plan.json                # Silent timeline template
-    ├── lock.json                # Restricted baseline lock sample
-    ├── review.json              # Stage review sample
+ ├── references/
+ │   ├── three.md                 # Three.js production and MP4 delivery
+ │   ├── performance.md           # Design fidelity, acting, contact, lighting
+ │   ├── draw.md                  # DRAW mode: construction, inking, sheets, landmarks
+ │   ├── checker.md               # Review protocol and Restricted checks
+ │   └── audio.md                 # Voice, Foley, mixing and credits
+ ├── scripts/
+ │   ├── timeline.py              # Cut list and CFR master validation
+ │   ├── check.py                 # Stage review and lock enforcement
+ │   ├── draw.py                  # DRAW landmark normalisation and tolerance compare
+ │   ├── motion.mjs               # Motion and contact audit
+ │   └── performance.mjs          # Face and grass helpers
+ └── assets/
+     ├── plan.json                # Silent timeline template
+     ├── lock.json                # Restricted baseline lock sample
+     ├── review.json              # Stage review sample
+     ├── draw-lock.json           # DRAW landmark and design baseline template
+     ├── draw-review.json         # DRAW sheet and landmark review template
      ├── audio.json               # Cast, dialogue and effects plan template
      ├── dew-cover.png            # Demo cover illustration
      ├── dew-poster.jpg           # Demo still
@@ -264,11 +319,11 @@ animbreaker/
 
 - Node.js and npm to rebuild the landing CSS; `npm run build:css`.
 - Bash, plus `curl` or `git`, for `breaker.sh`; `zip` or Python 3 to build the Claude upload package.
-- Python 3.11+ for `check.py`; Python 3 for `timeline.py`.
+- Python 3.11+ for `check.py` and `draw.py`; Python 3 for `timeline.py`.
 - Node.js for `motion.mjs` and `performance.mjs`.
 - Three.js for production.
 - `ffmpeg` and `ffprobe` for MP4 encoding and master verification.
-- Optional: `laya_mlx` and Apple Silicon macOS for Laya-MLX review; otherwise use `--engine reviewer` and disclose fallback.
+- Optional: [Laya-MLX](https://github.com/mizorewww/laya-mlx) (`pip install laya-mlx`) on Apple Silicon macOS 14+ for local review; otherwise use `--engine reviewer` and disclose fallback.
 - Optional accounts/services as required by the deliverable: ElevenLabs for voice, Freesound for licensed SFX and ambience.
 
 ## Delivery notes
@@ -282,7 +337,11 @@ animbreaker/
 
 ### What is Animbreaker?
 
-Animbreaker is an agent skill for original Three.js anime production. It turns a brief into a short anime scene through script, settei, e-konte, Three.js animation, compositing, voice, sound and MP4 mastering, with cut-by-cut continuity checks.
+Animbreaker is an agent skill for original Three.js anime production. It turns a brief or character description into production drawings and a short anime scene through DRAW mode, script, settei, e-konte, Three.js animation, compositing, voice, sound and MP4 mastering, with cut-by-cut continuity checks.
+
+### What is DRAW mode?
+
+DRAW mode produces the character design before 3D modeling: silhouette exploration, anatomical construction, base sketch, line art, color and shading, turnaround and detail sheets. It also validates annotated proportions against a frozen design lock with configurable tolerances (`2.5%` front face, `2%` body, `3%` three-quarter face). A drawing-only request stops after the sheets and review. A full video runs DRAW automatically before modeling a new featured character. Run it directly with `@animbreaker` and `Mode: DRAW`.
 
 ### Which AI agents are supported?
 
