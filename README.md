@@ -24,7 +24,7 @@ Animbreaker is an agent skill for creating, directing, revising and auditing ori
 
 Live at <https://akufikri.github.io/AnimeBreaker/>.
 
-- `index.html` — landing page markup with Tailwind classes, demo stills, light/dark theme toggle and JSON-LD metadata.
+- `index.html` — landing page markup with Tailwind classes, tabbed Dew demo, DRAW mode section, demo stills, light/dark theme toggle and JSON-LD metadata.
 - `styles.css` — Tailwind v4 source, light and dark design tokens, and component styles.
 - `tailwind.css` — compiled CSS served by GitHub Pages.
 - `package.json` — `npm run build:css` rebuilds `tailwind.css` from `styles.css`.
